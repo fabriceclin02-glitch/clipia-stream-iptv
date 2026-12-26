@@ -2348,30 +2348,34 @@ Object.keys(DICTS_MORE3).forEach(function (l) {
   DICTS[l] = Object.assign({}, DICTS[l] || {}, DICTS_MORE3[l]);
 });
 
-/* Flux de connexion en deux étapes (le logiciel est vendu : chaque client a
-   SA adresse) — le serveur est testé AVANT les identifiants. */
+/* Connexion directe : les champs identifiant / mot de passe sont TOUJOURS
+   visibles et la connexion complète peut toujours être tentée. Le bouton
+   « Tester le serveur » est un outil d'aide optionnel (détection du port) :
+   son échec ne bloque jamais la connexion. À la connexion, si l'adresse n'a
+   pas de port confirmé, la détection automatique de port est rejouée AVEC
+   les identifiants fournis (xtreamStartBase → detectXtreamServer). */
 var DICTS_MORE4 = {
   fr: { testServer: "Tester le serveur",
         testingServer: "Test du serveur en cours… (l'adresse saisie, puis les ports courants, un par un)",
-        credsAfterServer: "Serveur validé : entrez maintenant vos identifiants." },
+        credsAfterServer: "Adresse confirmée : la connexion utilisera ce serveur. Vous pouvez aussi vous connecter directement, sans test." },
   en: { testServer: "Test the server",
         testingServer: "Testing the server… (the address entered, then the common ports, one by one)",
-        credsAfterServer: "Server confirmed: now enter your credentials." },
+        credsAfterServer: "Address confirmed: the connection will use this server. You can also connect directly, without testing." },
   es: { testServer: "Probar el servidor",
         testingServer: "Probando el servidor… (la dirección introducida, luego los puertos habituales, uno por uno)",
-        credsAfterServer: "Servidor validado: introduce ahora tus credenciales." },
+        credsAfterServer: "Dirección confirmada: la conexión usará este servidor. También puedes conectarte directamente, sin probar." },
   de: { testServer: "Server testen",
         testingServer: "Server wird getestet… (die eingegebene Adresse, dann die üblichen Ports, einer nach dem anderen)",
-        credsAfterServer: "Server bestätigt: Geben Sie jetzt Ihre Zugangsdaten ein." },
+        credsAfterServer: "Adresse bestätigt: Die Verbindung nutzt diesen Server. Sie können sich auch direkt ohne Test verbinden." },
   it: { testServer: "Prova il server",
         testingServer: "Test del server in corso… (l'indirizzo inserito, poi le porte comuni, una per una)",
-        credsAfterServer: "Server convalidato: inserisci ora le tue credenziali." },
+        credsAfterServer: "Indirizzo confermato: la connessione userà questo server. Puoi anche connetterti direttamente, senza test." },
   pt: { testServer: "Testar o servidor",
         testingServer: "A testar o servidor… (o endereço introduzido, depois as portas habituais, uma a uma)",
-        credsAfterServer: "Servidor validado: introduza agora as suas credenciais." },
+        credsAfterServer: "Endereço confirmado: a ligação usará este servidor. Também pode ligar-se diretamente, sem testar." },
   ar: { testServer: "اختبار الخادم",
         testingServer: "جارٍ اختبار الخادم… (العنوان المُدخل، ثم المنافذ الشائعة، واحدًا تلو الآخر)",
-        credsAfterServer: "تم التحقق من الخادم: أدخل الآن بيانات اعتمادك." }
+        credsAfterServer: "تم تأكيد العنوان: سيستخدم الاتصال هذا الخادم. يمكنك أيضًا الاتصال مباشرة دون اختبار." }
 };
 Object.keys(DICTS_MORE4).forEach(function (l) {
   DICTS[l] = Object.assign({}, DICTS[l] || {}, DICTS_MORE4[l]);
@@ -2819,8 +2823,9 @@ function loginCardFields(kind) {
       '<input id="f-name-xtream" class="input" value="' + v("f-name-xtream") + '" placeholder="' + esc(T("namePlaceholder")) + '" /></div>' +
       '<div style="text-align:left;margin-top:10px"><label class="field-label" for="f-server">' + esc(T("serverLabel")) + '</label>' +
       '<input id="f-server" class="input" inputmode="url" value="' + v("f-server") + '" placeholder="' + esc(T("serverPlaceholder")) + '" oninput="App.serverEdited(\'xtream\')" onchange="App.serverChanged(\'xtream\')" /></div>' +
+      '<button type="button" class="btn-ghost" style="margin-top:10px;width:100%" onclick="App.testServer(\'xtream\')">' + esc(T("testServer")) + '</button>' +
       serverTestZoneHtml("xtream") +
-      (serverTest.xtream.status === "found" ? '<div style="display:grid;gap:10px;margin-top:10px" class="cred-grid">' : '<div hidden>') +
+      '<div style="display:grid;gap:10px;margin-top:10px" class="cred-grid">' +
       '<div style="text-align:left"><label class="field-label" for="f-user-x">' + esc(T("userLabel")) + '</label>' +
       '<input id="f-user-x" class="input" autocomplete="username" value="' + v("f-user-x") + '" /></div>' +
       '<div style="text-align:left"><label class="field-label" for="f-pass-x">' + esc(T("passLabel")) + '</label>' +
@@ -2831,8 +2836,9 @@ function loginCardFields(kind) {
     '<div style="text-align:left;margin-top:10px"><label class="field-label" for="f-dns">' + esc(T("dnsLabel")) + '</label>' +
     '<input id="f-dns" class="input" inputmode="url" value="' + esc(S.dns) + '" placeholder="' + esc(T("serverPlaceholder")) + '" oninput="App.dnsInput(this.value)" onchange="App.serverChanged(\'clipia\')" /></div>' +
     '<p style="margin:4px 0 0;text-align:left;font-size:12px;color:var(--dim)">' + esc(T("dnsHelp")) + "</p>" +
+    '<button type="button" class="btn-ghost" style="margin-top:10px;width:100%" onclick="App.testServer(\'clipia\')">' + esc(T("testServer")) + '</button>' +
     serverTestZoneHtml("clipia") +
-    (serverTest.clipia.status === "found" ? '<div style="display:grid;gap:10px;margin-top:10px" class="cred-grid">' : '<div hidden>') +
+    '<div style="display:grid;gap:10px;margin-top:10px" class="cred-grid">' +
     '<div style="text-align:left"><label class="field-label" for="f-user-c">' + esc(T("userLabel")) + '</label>' +
     '<input id="f-user-c" class="input" autocomplete="username" value="' + v("f-user-c") + '" /></div>' +
     '<div style="text-align:left"><label class="field-label" for="f-pass-c">' + esc(T("passLabel")) + '</label>' +
@@ -2842,7 +2848,6 @@ function loginCardHtml(kind, ico, title, note, popular) {
   var busy = loginBusy === kind;
   var btnLabel = loginBusy ? (kind === "free" ? "" : T("testingConnection")) : T("connect");
   if (busy) btnLabel = T("testingConnection");
-  if ((kind === "xtream" || kind === "clipia") && !busy && serverTest[kind].status !== "found") btnLabel = T("testServer");
   return '<section class="login-card' + (popular ? " grad-border" : "") + '" aria-label="' + esc(title) + '">' +
     (popular ? '<span class="badge-pop">' + esc(X("popular")) + "</span>" : "") +
     '<span class="lc-ico">' + icon(ico) + "</span><h3>" + esc(title) + '</h3><p class="lc-note">' + esc(note) + "</p>" +
@@ -2957,11 +2962,14 @@ function submitCard(kind) {
     var user = fv(isClipia ? "f-user-c" : "f-user-x");
     var pass = fv(isClipia ? "f-pass-c" : "f-pass-x");
     if (!name) name = (isClipia ? T("modeClipia") : T("modeXtream")) + " " + (loadProfiles().length + 1);
-    if (!server.trim()) { setLoginError(T("fillFields")); return; }
+    if (!server.trim() || !user.trim() || !pass) { setLoginError(T("fillFields")); return; }
+    // Connexion toujours tentable, test réussi ou non : si le test d'aide a
+    // déjà confirmé un port pour CETTE adresse, on le réutilise ; sinon on
+    // part de l'adresse saisie et la connexion elle-même détecte le port
+    // avec les identifiants fournis (xtreamStartBase).
     var stX = serverTest[kind];
-    if (!stX || stX.status !== "found" || stX.entered !== cleanServerUrl(server)) { testServerFlow(kind); return; }
-    if (!user.trim() || !pass) { setLoginError(T("fillFields")); return; }
-    profile = { name: name, kind: kind, serverUrl: stX.url || cleanServerUrl(server), username: user, password: pass, m3uUrl: "" };
+    var confirmedUrl = (stX && stX.status === "found" && stX.entered === cleanServerUrl(server)) ? stX.url : "";
+    profile = { name: name, kind: kind, serverUrl: confirmedUrl || cleanServerUrl(server), username: user, password: pass, m3uUrl: "" };
   }
   loginBusy = kind;
   renderLogin();
