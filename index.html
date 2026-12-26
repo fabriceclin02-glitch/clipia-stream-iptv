@@ -609,6 +609,19 @@
       .iptv-subtab[aria-pressed="true"] { color: #fff; background: linear-gradient(92deg, var(--accent), var(--accent-2)); border-color: transparent; }
       .lvl-label { margin: 18px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .07em; color: var(--dim); text-transform: uppercase; }
 
+      /* Bloc Services de la barre latérale : vrais logos officiels,
+         plateformes gratuites, abonnements et musique en liens officiels. */
+      .side-svc-block { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .side-svc-title { display: flex; align-items: center; gap: 8px; margin: 0 2px 2px; font-size: 13px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); }
+      .side-svc-title svg { width: 16px; height: 16px; }
+      .side-svc-group { margin: 13px 2px 3px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-2); }
+      .side-svc { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; text-decoration: none; color: var(--text); min-height: 44px; }
+      .side-svc:hover { background: var(--surface-2); }
+      .side-svc-logo { display: flex; height: 34px; width: 44px; flex-shrink: 0; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: rgba(255,255,255,.95); }
+      .side-svc-name { font-size: 13.5px; font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .side-svc-ext { width: 14px; height: 14px; display: inline-flex; color: var(--dim); flex-shrink: 0; }
+      .side-svc-ext svg { width: 14px; height: 14px; }
+
       /* ---------- Gros plan IPTV, sections et recherche globale ---------- */
       .iptv-subtabs.four { grid-template-columns: repeat(4, 1fr); }
       @media (max-width: 560px) { .iptv-subtabs.four { grid-template-columns: repeat(2, 1fr); } }
@@ -889,7 +902,7 @@ var EXTRAS = {
     fileImportError: "Ce fichier ne ressemble pas à une liste M3U valide (aucune chaîne trouvée dedans).",
     fileLineKind: "Fichier M3U importé",
     tntTitle: "La TNT française",
-    tntNote: "Toutes les chaînes de la TNT, dans l'ordre de leur numéro. Celles qui ont un flux gratuit et légal dans la ligne ouverte se regardent directement ici ; les autres ouvrent leur service officiel.",
+    tntNote: "Toutes les chaînes de la TNT, dans l'ordre de leur numéro. Celles qui ont un flux gratuit et légal se regardent directement ici ; les autres ouvrent leur service officiel.",
     tntOnService: "Sur le service officiel",
     newsTitle: "Nouveautés",
     dlApk: "Télécharger l'APK (Android)",
@@ -974,7 +987,7 @@ var EXTRAS = {
     fileImportError: "This file does not look like a valid M3U playlist (no channel found in it).",
     fileLineKind: "Imported M3U file",
     tntTitle: "French TNT channels",
-    tntNote: "Every TNT channel, in channel-number order. Those with a free, legal stream in the open line play right here; the others open their official service.",
+    tntNote: "Every TNT channel, in channel-number order. Those with a free, legal stream play right here; the others open their official service.",
     tntOnService: "On the official service",
     newsTitle: "New additions",
     dlApk: "Download the APK (Android)",
@@ -1097,7 +1110,7 @@ var EXTRAS = {
     fileImportError: "Este archivo no parece una lista M3U válida (no se encontró ningún canal).",
     fileLineKind: "Archivo M3U importado",
     tntTitle: "La TDT francesa",
-    tntNote: "Todos los canales de la TDT, en orden de número. Los que tienen un flujo gratuito y legal en la línea abierta se ven directamente aquí; los demás abren su servicio oficial.",
+    tntNote: "Todos los canales de la TDT, en orden de número. Los que tienen un flujo gratuito y legal se ven directamente aquí; los demás abren su servicio oficial.",
     tntOnService: "En el servicio oficial",
     newsTitle: "Novedades",
     dlApk: "Descargar el APK (Android)",
@@ -1201,7 +1214,7 @@ var EXTRAS = {
     fileImportError: "Diese Datei sieht nicht wie eine gültige M3U-Liste aus (kein Kanal darin gefunden).",
     fileLineKind: "Importierte M3U-Datei",
     tntTitle: "Französisches TNT",
-    tntNote: "Alle TNT-Kanäle in der Reihenfolge ihrer Nummer. Diejenigen mit einem kostenlosen, legalen Stream in der offenen Leitung laufen direkt hier; die anderen öffnen ihren offiziellen Dienst.",
+    tntNote: "Alle TNT-Kanäle in der Reihenfolge ihrer Nummer. Diejenigen mit einem kostenlosen, legalen Stream laufen direkt hier; die anderen öffnen ihren offiziellen Dienst.",
     tntOnService: "Beim offiziellen Dienst",
     newsTitle: "Neuheiten",
     dlApk: "APK herunterladen (Android)",
@@ -1305,7 +1318,7 @@ var EXTRAS = {
     fileImportError: "Questo file non sembra una lista M3U valida (nessun canale trovato al suo interno).",
     fileLineKind: "File M3U importato",
     tntTitle: "La TNT francese",
-    tntNote: "Tutti i canali della TNT, in ordine di numero. Quelli con un flusso gratuito e legale nella linea aperta si guardano direttamente qui; gli altri aprono il loro servizio ufficiale.",
+    tntNote: "Tutti i canali della TNT, in ordine di numero. Quelli con un flusso gratuito e legale si guardano direttamente qui; gli altri aprono il loro servizio ufficiale.",
     tntOnService: "Sul servizio ufficiale",
     newsTitle: "Novità",
     dlApk: "Scarica l'APK (Android)",
@@ -1409,7 +1422,7 @@ var EXTRAS = {
     fileImportError: "Este ficheiro não parece uma lista M3U válida (nenhum canal encontrado).",
     fileLineKind: "Ficheiro M3U importado",
     tntTitle: "A TNT francesa",
-    tntNote: "Todos os canais da TNT, pela ordem do número. Os que têm um fluxo gratuito e legal na linha aberta veem-se diretamente aqui; os outros abrem o seu serviço oficial.",
+    tntNote: "Todos os canais da TNT, pela ordem do número. Os que têm um fluxo gratuito e legal veem-se diretamente aqui; os outros abrem o seu serviço oficial.",
     tntOnService: "No serviço oficial",
     newsTitle: "Novidades",
     dlApk: "Descarregar o APK (Android)",
@@ -1513,7 +1526,7 @@ var EXTRAS = {
     fileImportError: "لا يبدو أن هذا الملف قائمة M3U صالحة (لم يتم العثور على أي قناة).",
     fileLineKind: "ملف M3U مستورد",
     tntTitle: "قنوات TNT الفرنسية",
-    tntNote: "جميع قنوات TNT، بترتيب أرقامها. القنوات التي لها تدفق مجاني وقانوني في الخط المفتوح تُشاهد هنا مباشرة؛ والأخرى تفتح خدمتها الرسمية.",
+    tntNote: "جميع قنوات TNT، بترتيب أرقامها. القنوات التي لها تدفق مجاني وقانوني تُشاهد هنا مباشرة؛ والأخرى تفتح خدمتها الرسمية.",
     tntOnService: "على الخدمة الرسمية",
     newsTitle: "الجديد",
     dlApk: "تنزيل APK (Android)",
@@ -1641,7 +1654,7 @@ Object.keys(DICTS_PLAYER).forEach(function (l) {
    recherche vocale, erreurs HTTP, guidage de connexion) — 7 langues. */
 var DICTS_MORE2 = {
   fr: {
-    svcSport: "Sport", svcMoviesSeries: "Films & Séries", svcMusic: "Musique",
+    svcSport: "Sport", svcMoviesSeries: "Films & Séries", svcMusic: "Musique", svcFree: "Gratuits", svcPaid: "Abonnement",
     svcYtNote: "Vidéos publiques, lues dans l'application.",
     svcPodNote: "Le classement français et ses épisodes, écoutés ici.",
     svcKaraNote: "Karaokés français et dessins animés, chantés ici.",
@@ -1671,7 +1684,7 @@ var DICTS_MORE2 = {
     errHttpOther: "Le serveur a répondu {code}. Vérifiez l'adresse du serveur et vos identifiants."
   },
   en: {
-    svcSport: "Sport", svcMoviesSeries: "Movies & Series", svcMusic: "Music",
+    svcSport: "Sport", svcMoviesSeries: "Movies & Series", svcMusic: "Music", svcFree: "Free", svcPaid: "Subscription",
     svcYtNote: "Public videos, played in the app.",
     svcPodNote: "The French chart and its episodes, listened to here.",
     svcKaraNote: "French karaoke and cartoons, sung here.",
@@ -1701,7 +1714,7 @@ var DICTS_MORE2 = {
     errHttpOther: "The server answered {code}. Check the server address and your credentials."
   },
   es: {
-    svcSport: "Deporte", svcMoviesSeries: "Películas y series", svcMusic: "Música",
+    svcSport: "Deporte", svcMoviesSeries: "Películas y series", svcMusic: "Música", svcFree: "Gratis", svcPaid: "Suscripción",
     svcYtNote: "Vídeos públicos, reproducidos en la aplicación.",
     svcPodNote: "La clasificación francesa y sus episodios, escuchados aquí.",
     svcKaraNote: "Karaokes franceses y dibujos animados, cantados aquí.",
@@ -1731,7 +1744,7 @@ var DICTS_MORE2 = {
     errHttpOther: "El servidor respondió {code}. Comprueba la dirección del servidor y tus credenciales."
   },
   de: {
-    svcSport: "Sport", svcMoviesSeries: "Filme & Serien", svcMusic: "Musik",
+    svcSport: "Sport", svcMoviesSeries: "Filme & Serien", svcMusic: "Musik", svcFree: "Kostenlos", svcPaid: "Abo",
     svcYtNote: "Öffentliche Videos, in der App abgespielt.",
     svcPodNote: "Die französische Rangliste und ihre Episoden, hier angehört.",
     svcKaraNote: "Französisches Karaoke und Zeichentrick, hier mitgesungen.",
@@ -1761,7 +1774,7 @@ var DICTS_MORE2 = {
     errHttpOther: "Der Server antwortete {code}. Prüfen Sie die Serveradresse und Ihre Zugangsdaten."
   },
   it: {
-    svcSport: "Sport", svcMoviesSeries: "Film e serie", svcMusic: "Musica",
+    svcSport: "Sport", svcMoviesSeries: "Film e serie", svcMusic: "Musica", svcFree: "Gratuiti", svcPaid: "Abbonamento",
     svcYtNote: "Video pubblici, riprodotti nell'app.",
     svcPodNote: "La classifica francese e i suoi episodi, ascoltati qui.",
     svcKaraNote: "Karaoke francesi e cartoni animati, cantati qui.",
@@ -1791,7 +1804,7 @@ var DICTS_MORE2 = {
     errHttpOther: "Il server ha risposto {code}. Controlla l'indirizzo del server e le tue credenziali."
   },
   pt: {
-    svcSport: "Desporto", svcMoviesSeries: "Filmes e séries", svcMusic: "Música",
+    svcSport: "Desporto", svcMoviesSeries: "Filmes e séries", svcMusic: "Música", svcFree: "Grátis", svcPaid: "Assinatura",
     svcYtNote: "Vídeos públicos, reproduzidos na aplicação.",
     svcPodNote: "A classificação francesa e os seus episódios, ouvidos aqui.",
     svcKaraNote: "Karaokés franceses e desenhos animados, cantados aqui.",
@@ -1821,7 +1834,7 @@ var DICTS_MORE2 = {
     errHttpOther: "O servidor respondeu {code}. Verifique o endereço do servidor e as suas credenciais."
   },
   ar: {
-    svcSport: "الرياضة", svcMoviesSeries: "الأفلام والمسلسلات", svcMusic: "الموسيقى",
+    svcSport: "الرياضة", svcMoviesSeries: "الأفلام والمسلسلات", svcMusic: "الموسيقى", svcFree: "مجاني", svcPaid: "اشتراك",
     svcYtNote: "مقاطع فيديو عامة، تُشغّل في التطبيق.",
     svcPodNote: "التصنيف الفرنسي وحلقاته، تُستمع هنا.",
     svcKaraNote: "كاريوكي فرنسي ورسوم متحركة، تُغنّى هنا.",
@@ -3104,8 +3117,9 @@ function ensureAltCatalogue() {
     S.altLabel = source === "free" ? T("tryFree") : target.name;
     S.altLoading = false;
     // Si une recherche globale est en cours, ses résultats se complètent
-    // dès que l'autre catalogue arrive.
-    if (S.search && S.search.trim()) updateResults();
+    // dès que l'autre catalogue arrive ; la grille TNT aussi, car elle
+    // lit les flux gratuits de la découverte.
+    if ((S.search && S.search.trim()) || S.tab === "tnt") updateResults();
   }, function () {
     S.altItems = [];
     S.altLoading = false;
@@ -4319,10 +4333,52 @@ function renderServicesInto(root) {
         '<span style="width:18px;height:18px;display:inline-flex;color:var(--accent-2);flex-shrink:0">' + icon("external") + "</span></a></div>";
     }).join("");
   };
-  html += '<div class="sec-head"><h2>' + esc(T("svcSport")) + '</h2></div><div class="live-cards">' + svcCards(SERVICES_SPORT) + "</div>";
-  html += '<div class="sec-head"><h2>' + esc(T("svcMoviesSeries")) + '</h2></div><div class="live-cards">' + svcCards(SERVICES_OFFICIAL) + "</div>";
-  html += '<div class="sec-head"><h2>' + esc(T("svcMusic")) + '</h2></div><div class="live-cards">' + svcCards(SERVICES_MUSIC) + "</div>";
+  html += '<div class="sec-head"><h2>' + esc(X("svcSport")) + '</h2></div><div class="live-cards">' + svcCards(SERVICES_SPORT) + "</div>";
+  html += '<div class="sec-head"><h2>' + esc(X("svcMoviesSeries")) + '</h2></div><div class="live-cards">' + svcCards(SERVICES_OFFICIAL) + "</div>";
+  html += '<div class="sec-head"><h2>' + esc(X("svcMusic")) + '</h2></div><div class="live-cards">' + svcCards(SERVICES_MUSIC) + "</div>";
   root.innerHTML = html;
+}
+
+/* ---------- Bloc Services de la barre latérale ----------
+   Les services vivent aussi dans la navigation de gauche, avec leurs
+   vrais logos officiels (image locale assets/logos/ quand elle existe,
+   sinon le glyphe officiel de la marque — jamais une initiale à la
+   place d'un logo) : plateformes gratuites, services par abonnement
+   et musique. Chacun ouvre son service officiel. */
+function sideSvcLogoHtml(name, key) {
+  if (key && SVC_PNG[key]) {
+    return '<img src="assets/logos/' + key + '.png" alt="" loading="lazy" style="height:100%;width:100%;object-fit:contain;padding:3px" onerror="this.remove()" />';
+  }
+  if (key && typeof SVC_SVG !== "undefined" && SVC_SVG[key]) {
+    var bg = key === "dazn" ? "background:#000;border-radius:5px;" : (key === "tidal" ? "background:#fff;border-radius:5px;" : "");
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;' + bg + '" fill="' + SVC_SVG[key][0] + '"><path d="' + SVC_SVG[key][1] + '"/></svg>';
+  }
+  return '<span style="font-size:11px;font-weight:800;color:#16121f;text-align:center;line-height:1.15;padding:2px">' + esc(name) + "</span>";
+}
+function sideSvcPick(list, keys) {
+  return keys.map(function (k) {
+    for (var i = 0; i < list.length; i++) if (list[i][2] === k) return list[i];
+    return null;
+  }).filter(function (s) { return !!s; });
+}
+function sideServicesHtml() {
+  var free = sideSvcPick(SERVICES_OFFICIAL, ["tf1", "francetv", "m6", "arte", "molotov", "rmcbfmplay", "france24", "rakutentv"]);
+  free.splice(4, 0, ["Pluto TV", "https://pluto.tv", "plutotv"]);
+  var groups = [
+    [T("svcFree"), free],
+    [T("svcPaid"), sideSvcPick(SERVICES_OFFICIAL, ["netflix", "primevideo", "disneyplus", "canalplus", "max", "paramountplus", "appletv", "ocs"])],
+    [T("svcMusic"), SERVICES_MUSIC]
+  ];
+  var html = '<div class="side-svc-block"><p class="side-svc-title"><span style="width:16px;height:16px;display:inline-flex">' + icon("apps") + "</span> " + esc(X("servicesTab")) + "</p>";
+  groups.forEach(function (g) {
+    html += '<p class="side-svc-group">' + esc(g[0]) + "</p>" + g[1].map(function (s) {
+      return '<a class="side-svc" href="' + s[1] + '" rel="noreferrer" aria-label="' + esc(s[0]) + " — " + esc(X("svcOfficial")) + '">' +
+        '<span class="side-svc-logo">' + sideSvcLogoHtml(s[0], s[2]) + "</span>" +
+        '<span class="side-svc-name">' + esc(s[0]) + "</span>" +
+        '<span class="side-svc-ext">' + icon("external") + "</span></a>";
+    }).join("");
+  });
+  return html + "</div>";
 }
 
 /* ---------- Karaoké ----------
@@ -4607,12 +4663,17 @@ var TNT_CHANNELS = [
 function tntMatchItem(ch, items) {
   var best = null, bestScore = 0;
   items.forEach(function (it) {
-    if (it.type !== "live" || !it.url) return;
+    if (!it.url) return;
+    var tid = String(it.tvgId || "").split("@")[0].toLowerCase();
+    var idMatch = !!tid && ch.tvgIds.indexOf(tid) >= 0;
+    // L'identifiant officiel de la chaîne fait foi : une chaîne TNT
+    // classée « Films » par sa liste (cas TF1 Séries Films, dont le flux
+    // gratuit est un direct linéaire) reste une chaîne en direct ici.
+    if (it.type !== "live" && !idMatch) return;
     var n = normText(it.name);
     if ((ch.exclude || []).some(function (x) { return n.indexOf(x) >= 0; })) return;
-    var tid = String(it.tvgId || "").split("@")[0].toLowerCase();
     var score = 0;
-    if (tid && ch.tvgIds.indexOf(tid) >= 0) score = 5;
+    if (idMatch) score = 5;
     else if (ch.keys.indexOf(n) >= 0) score = 4;
     else if (ch.keys.some(function (k) { return n.indexOf(k + " ") === 0 || n.indexOf(k + " (") === 0; })) score = 3;
     else if (ch.keys.some(function (k) { return (" " + n + " ").indexOf(" " + k + " ") >= 0; })) score = 2;
@@ -4621,7 +4682,24 @@ function tntMatchItem(ch, items) {
   return best;
 }
 function renderTntInto(root) {
-  var items = S.profile ? visibleItemsAll() : [];
+  var items = S.profile ? visibleItemsAll().slice() : [];
+  // La TNT cherche AUSSI dans la découverte gratuite embarquée : toute
+  // chaîne dont le flux gratuit et légal y figure se lit dans
+  // l'application, même quand la ligne ouverte est la ligne personnelle
+  // de l'utilisateur (TF1 comprise : son flux gratuit passe le test
+  // navigateur — manifeste, segment et CORS vérifiés). Le renvoi vers le
+  // service officiel ne concerne que les chaînes sans aucun flux lisible.
+  if (isPersonalProfile(S.profile)) {
+    if (S.altItems && S.altSource === "free") {
+      var seenUrl = {};
+      items.forEach(function (li) { if (li.url) seenUrl[li.url] = 1; });
+      altVisibleItems().forEach(function (fi) {
+        if (fi.url && !seenUrl[fi.url]) { seenUrl[fi.url] = 1; items.push(fi); }
+      });
+    } else if (!S.altLoading) {
+      ensureAltCatalogue();
+    }
+  }
   S.tntItems = TNT_CHANNELS.map(function (ch) { return tntMatchItem(ch, items); });
   var html = '<div class="sec-head"><h2>' + esc(X("tntTitle")) + '</h2></div>' +
     '<p style="margin:6px 0 0;font-size:14px;color:var(--dim);max-width:640px">' + esc(X("tntNote")) + "</p>";
@@ -4856,6 +4934,7 @@ function renderHome() {
   // Barre latérale (grand écran) : logo en haut à gauche, navigation, Paramètres
   html += '<aside class="sidebar">' + wordmarkHtml(true) +
     '<nav aria-label="Sections" style="margin-top:26px;display:flex;flex-direction:column;gap:4px">' + navBtns + "</nav>" +
+    sideServicesHtml() +
     '<div style="flex:1"></div>' +
     '<button type="button" class="side-nav-btn" aria-pressed="false" onclick="App.openSettings(\'home\')">' + icon("settings") + " " + esc(T("settings")) + "</button>" +
     '<div style="margin-top:10px;border:1px solid var(--border);border-radius:16px;padding:12px;background:var(--surface)">' +
