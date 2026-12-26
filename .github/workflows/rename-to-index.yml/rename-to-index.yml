@@ -1,0 +1,20 @@
+name: Rename file to index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git mv clipia-stream-iptv-pwa-github-pages.html index.html
+          git config user.name "fabriceclin02-glitch"
+          git config user.email "fabriceclin02-glitch@users.noreply.github.com"
+          git commit -m "Rename file to index.html for GitHub Pages"
+          git push
